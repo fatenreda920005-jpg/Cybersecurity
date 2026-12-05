@@ -1,0 +1,1032 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CyberSafe – عالم الأمن السيبراني | منصة تعليمية تفاعلية</title>
+  <meta name="description" content="بيئة تعليمية إلكترونية متطورة وتفاعلية لتعليم حماية البيانات، كشف الاختراقات، صيد التصيد الإلكتروني، والاستجابة للتهديدات السيبرانية. إعداد الطالبات وإشراف د/ شيماء سمير ود/ بسام إمام.">
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🛡️</text></svg>">
+</head>
+<body>
+
+  <!-- 1. Top SOC Cyber Status Bar (Light Edition) -->
+  <aside class="soc-status-strip" aria-label="شريط حالة مركز العمليات السيبرانية">
+    <div class="soc-badge">
+      <span class="soc-pulse-dot"></span>
+      <span>مركز عمليات الأمن السيبراني التعليمي (CSOC) - الحالة: نشط ومحمي 🛡️</span>
+    </div>
+    <div class="soc-stats-mini">
+      <div class="soc-stat-item">
+        <span>التوقيت الأمني:</span>
+        <strong id="socLiveTime">--:--:-- UTC+3</strong>
+      </div>
+      <div class="soc-stat-item">
+        <span>الرتبة:</span>
+        <strong id="topSocRank">متدرب سيبراني</strong>
+      </div>
+      <div class="soc-stat-item">
+        <span>الخبرة:</span>
+        <strong id="topSocXP">0 XP</strong>
+      </div>
+    </div>
+  </aside>
+
+  <!-- 2. Main Header & Navigation -->
+  <header class="main-header">
+    <div class="header-container">
+      <a class="brand-wrapper" data-nav-view="home" href="#home" title="الرئيسية">
+        <div class="brand-icon">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+            <path d="M9 12l2 2 4-4"/>
+          </svg>
+        </div>
+        <div class="brand-title">
+          <span class="brand-name">CyberSafe</span>
+          <span class="brand-subtitle">عالم الأمن السيبراني • النسخة التعليمية</span>
+        </div>
+      </a>
+
+      <!-- Navigation Links -->
+      <nav class="nav-menu" id="mainNavMenu" aria-label="القائمة الرئيسية">
+        <a href="#home" class="nav-link active" data-nav-view="home">
+          <span class="nav-icon">🏠</span>
+          <span>الرئيسية</span>
+        </a>
+        <a href="#objectives" class="nav-link" data-nav-view="objectives">
+          <span class="nav-icon">🎯</span>
+          <span>الأهداف والمسار</span>
+        </a>
+        <a href="#modules" class="nav-link" data-nav-view="modules">
+          <span class="nav-icon">📚</span>
+          <span>الوحدات والفيديوهات</span>
+        </a>
+        <a href="#challenges" class="nav-link" data-nav-view="challenges">
+          <span class="nav-icon">⚡</span>
+          <span>مركز التحديات</span>
+        </a>
+        <a href="#dashboard" class="nav-link" data-nav-view="dashboard">
+          <span class="nav-icon">📊</span>
+          <span>لوحة الطالب</span>
+        </a>
+        <a href="#teacher" class="nav-link" data-nav-view="teacher">
+          <span class="nav-icon">👨‍🏫</span>
+          <span>لوحة المعلم</span>
+        </a>
+      </nav>
+
+      <!-- Header Controls -->
+      <div class="header-actions">
+        <!-- User Profile Pill -->
+        <div class="user-quick-profile" id="headerQuickProfile" title="فتح ملف الطالب">
+          <div class="user-avatar-circle" id="headerUserAvatar">👨‍💻</div>
+          <div class="user-quick-info">
+            <span class="user-quick-name" id="headerUserName">طالب الأمن السيبراني</span>
+            <span class="user-quick-rank" id="headerUserRank">متدرب مبتدئ</span>
+          </div>
+        </div>
+
+        <button class="btn-auth-action btn-logout" id="headerLogoutBtn" title="تسجيل الخروج من الحساب" aria-label="تسجيل الخروج">
+          <span>🚪</span>
+          <span class="auth-btn-text">خروج</span>
+        </button>
+
+        <button class="btn-auth-action btn-login" id="headerLoginBtn" title="تسجيل الدخول إلى حسابك" aria-label="تسجيل الدخول" style="display:none;">
+          <span>🔑</span>
+          <span class="auth-btn-text">تسجيل الدخول</span>
+        </button>
+
+        <button class="audio-toggle-btn" id="audioToggleBtn" title="تفعيل / كتم المؤثرات الصوتية" aria-label="المؤثرات الصوتية">
+          🔊
+        </button>
+
+        <button class="mobile-toggle-btn" id="mobileToggleBtn" aria-label="فتح القائمة">
+          ☰
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Confetti Animation Canvas -->
+  <canvas id="confettiCanvas" style="position:fixed; top:0; left:0; width:100%; height:100%; pointer-events:none; z-index:9999;"></canvas>
+
+  <!-- Main View Router Container -->
+  <main class="main-content">
+
+    <!-- ====================================================================
+         VIEW 1: HOME (الرئيسية)
+         ==================================================================== -->
+    <section class="view-section active" id="view-home">
+
+      <!-- ACADEMIC SUPERVISION & STUDENT TEAM BANNER -->
+      <div class="team-credits-banner">
+        <div class="credits-grid">
+          <!-- Supervisors Card -->
+          <div class="supervisors-block">
+            <div class="supervisors-badge">
+              <span>🎓</span> إشراف أكاديمي
+            </div>
+            <div class="supervisors-names">
+              <div class="sup-item">
+                <span>👨‍🏫</span>
+                <span>د/ شيماء سمير</span>
+                <span class="sup-tag">أستاذ تكنولوجيا التعليم المشارك</span>
+              </div>
+              <div class="sup-item">
+                <span>👨‍🏫</span>
+                <span>د/ بسام إمام</span>
+                <span class="sup-tag">أستاذ تكنولوجيا التعليم المساعد</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Students Team Card -->
+          <div class="students-block">
+            <h4>
+              <span>👩‍🎓</span> فريق عمل إعداد المشروع (تكنولوجيا التعليم):
+            </h4>
+            <div class="students-tags-grid">
+              <div class="student-tag-card">
+                <span class="student-num">1</span>
+                <span class="student-name-text">الاء مؤمن أبوالفتوح</span>
+              </div>
+              <div class="student-tag-card">
+                <span class="student-num">2</span>
+                <span class="student-name-text">فاتن رضا محمد</span>
+              </div>
+              <div class="student-tag-card">
+                <span class="student-num">3</span>
+                <span class="student-name-text">إيفلين فرح</span>
+              </div>
+              <div class="student-tag-card">
+                <span class="student-num">4</span>
+                <span class="student-name-text">فاطمه خالد</span>
+              </div>
+              <div class="student-tag-card">
+                <span class="student-num">5</span>
+                <span class="student-name-text">فاطمه سيد</span>
+              </div>
+              <div class="student-tag-card">
+                <span class="student-num">6</span>
+                <span class="student-name-text">رضوي عاشور</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Hero Cyber Panel (Light Theme) -->
+      <div class="hero-cyber-panel">
+        <div class="hero-grid">
+          <div>
+            <div class="hero-tag">
+              <span class="soc-pulse-dot"></span>
+              بيئة تعليمية إلكترونية تفاعلية قائمة على حل المشكلات والتلعيب
+            </div>
+            <h1 class="hero-title">
+              كن حارسًا <span class="highlight">لعالمك الرقمي</span>
+            </h1>
+            <p class="hero-description">
+              مرحبًا بك في منصة <strong>CyberSafe</strong> التفاعلية؛ بوابتك الأكاديمية لاكتساب مهارات الأمن السيبراني وحماية البيانات، واكتشاف مؤشرات الاختراق، وفحص رسائل التصيد الاحتيالي، وإدارة الأزمات الرقمية عبر شروحات مفصلة، وفيديوهات تفاعلية، وأنشطة تطبيقية وتحديات واقعية.
+            </p>
+            <div class="hero-actions">
+              <button class="btn btn-primary" id="heroStartLearningBtn">
+                📚 ابدأ استعراض الوحدات والفيديوهات
+              </button>
+              <button class="btn btn-secondary" id="heroExploreChallengesBtn">
+                ⚡ خوض التحديات السيبرانية
+              </button>
+              <button class="btn btn-outline" data-nav-view="objectives">
+                🎯 الأهداف ومخرجات التعلم
+              </button>
+            </div>
+          </div>
+
+          <!-- Hero Cyber Radar Widget -->
+          <div class="hero-visual-card">
+            <div class="radar-header">
+              <div style="display:flex; align-items:center; gap:0.5rem;">
+                <span class="soc-pulse-dot"></span>
+                <span>رادار الرصد السيبراني المباشر</span>
+              </div>
+              <span style="font-size:0.75rem; color:var(--cyber-teal); font-family:var(--font-mono); font-weight:700;">DEFENSE-ACTIVE</span>
+            </div>
+
+            <div class="radar-screen">
+              <div class="radar-sweep"></div>
+              <div class="radar-circle-inner"></div>
+              <div class="radar-target t1" title="مؤشر فحص أمني"></div>
+              <div class="radar-target t2" title="جدار الحماية نشط"></div>
+              <svg width="46" height="46" viewBox="0 0 24 24" fill="none" stroke="#2563eb" stroke-width="1.8" style="z-index:2; opacity:0.85;">
+                <circle cx="12" cy="12" r="10"/>
+                <path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/>
+                <path d="M2 12h20"/>
+              </svg>
+            </div>
+
+            <div class="radar-metrics-row">
+              <div class="radar-metric-box">
+                <div class="radar-metric-value">100%</div>
+                <div class="radar-metric-label">حالة الحماية</div>
+              </div>
+              <div class="radar-metric-box">
+                <div class="radar-metric-value">AES-256</div>
+                <div class="radar-metric-label">التشفير</div>
+              </div>
+              <div class="radar-metric-box">
+                <div class="radar-metric-value">SIEM</div>
+                <div class="radar-metric-label">المراقبة</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Pre-Test Diagnostic Banner -->
+      <div class="pre-test-banner">
+        <div style="display:flex; align-items:center; gap:1.25rem;">
+          <div style="font-size:2.8rem;">🎯</div>
+          <div>
+            <h3 style="font-size:1.25rem; font-weight:800; margin-bottom:0.25rem; color:#92400e;">الاختبار القبلي لتشخيص الكفاءة (Pre-Assessment)</h3>
+            <p style="color:#78350f; font-size:0.92rem;">قبل الانطلاق، خض اختباراً سريعاً (6 أسئلة) لتحديد مستواك الأولي في الأمان الرقمي وتحديد نقاط قوتك وفرص التطوير.</p>
+          </div>
+        </div>
+        <button class="btn btn-primary" id="startPretestFromBanner" style="background:#d97706; border-color:#b45309; color:#ffffff;">
+          ⚡ ابدأ الاختبار القبلي
+        </button>
+      </div>
+
+      <!-- Student Live Progress Bar Banner -->
+      <div class="home-progress-card">
+        <div class="home-progress-info">
+          <div class="progress-icon-badge">🛡️</div>
+          <div class="home-progress-texts">
+            <h3>لوحة متابعة تقدمك الأكاديمي</h3>
+            <p>تابع تقدمك خطوة بخطوة نحو نيل شهادة التميز السيبراني المعتمدة</p>
+          </div>
+        </div>
+
+        <div class="home-progress-stats">
+          <div class="stat-group">
+            <div class="val" id="homeXPDisplay">0</div>
+            <div class="lbl">نقاط الخبرة (XP)</div>
+          </div>
+          <div class="stat-group">
+            <div class="val" id="homeCompletedModulesCount">0/4</div>
+            <div class="lbl">الوحدات المكتملة</div>
+          </div>
+          <div class="stat-group">
+            <div class="val" id="homeCompletedChallengesCount">0/5</div>
+            <div class="lbl">التحديات المنجزة</div>
+          </div>
+          <div class="bar-container">
+            <div style="display:flex; justify-content:space-between; font-size:0.75rem; margin-bottom:4px; font-weight:700;">
+              <span>نسبة الإنجاز الكلية</span>
+              <span id="homeOverallProgressPct" style="color:var(--cyber-blue); font-family:var(--font-mono);">0%</span>
+            </div>
+            <div class="progress-bar-bg">
+              <div class="progress-bar-fill" id="homeOverallProgressBar" style="width:0%;"></div>
+            </div>
+          </div>
+          <button class="btn btn-secondary btn-sm" id="homeContinueLearningBtn">
+            متابعة التعلم ⬅️
+          </button>
+        </div>
+      </div>
+
+      <!-- Modules Quick Overview Section (Stacked Vertically) -->
+      <div class="section-header">
+        <div class="section-title-wrap">
+          <span class="section-tag">مسار التعلم المنهجي</span>
+          <h2 class="section-title">الوحدات التعليمية الأساسية (مرتبة رأسياً)</h2>
+        </div>
+        <a href="#modules" class="btn btn-outline btn-sm" data-nav-view="modules">عرض كافة تفاصيل الوحدات والأنشطة ⬅️</a>
+      </div>
+
+      <!-- Stacked Modules List on Home Page -->
+      <div class="vertical-modules-list">
+        <!-- Module 1 -->
+        <div class="vertical-module-btn" onclick="CyberApp.navigateTo('modules'); CyberModules.setActiveModule('m1');">
+          <div class="vm-badge-number">01</div>
+          <div class="vm-info">
+            <div class="vm-title-row">
+              <span class="vm-icon">🔒</span>
+              <span class="vm-title">الوحدة 1: حماية البيانات والخصوصية الرقمية (Data Protection & Privacy)</span>
+            </div>
+            <div class="vm-meta">
+              <span class="vm-level">المستوى 1: أساسي</span>
+              <span class="vm-xp">⭐ +100 XP</span>
+              <span>⏱️ 25 دقيقة • فيديو + نشاط عملي</span>
+            </div>
+          </div>
+          <div class="vm-status-indicator">
+            <span class="status-pending">عرض الوحدة ⬅️</span>
+          </div>
+        </div>
+
+        <!-- Module 2 -->
+        <div class="vertical-module-btn" onclick="CyberApp.navigateTo('modules'); CyberModules.setActiveModule('m2');">
+          <div class="vm-badge-number">02</div>
+          <div class="vm-info">
+            <div class="vm-title-row">
+              <span class="vm-icon">🚨</span>
+              <span class="vm-title">الوحدة 2: كشف الاختراقات والرصد السيبراني (Intrusion Detection & CSOC)</span>
+            </div>
+            <div class="vm-meta">
+              <span class="vm-level">المستوى 2: متوسط</span>
+              <span class="vm-xp">⭐ +120 XP</span>
+              <span>⏱️ 30 دقيقة • فيديو + محاكي الـ SOC</span>
+            </div>
+          </div>
+          <div class="vm-status-indicator">
+            <span class="status-pending">عرض الوحدة ⬅️</span>
+          </div>
+        </div>
+
+        <!-- Module 3 -->
+        <div class="vertical-module-btn" onclick="CyberApp.navigateTo('modules'); CyberModules.setActiveModule('m3');">
+          <div class="vm-badge-number">03</div>
+          <div class="vm-info">
+            <div class="vm-title-row">
+              <span class="vm-icon">🎣</span>
+              <span class="vm-title">الوحدة 3: اكتشاف التصيد الإلكتروني والهندسة الاجتماعية (Phishing Detection)</span>
+            </div>
+            <div class="vm-meta">
+              <span class="vm-level">المستوى 3: متقدم</span>
+              <span class="vm-xp">⭐ +130 XP</span>
+              <span>⏱️ 30 دقيقة • فيديو + المشرحة الجنائية للرسائل</span>
+            </div>
+          </div>
+          <div class="vm-status-indicator">
+            <span class="status-pending">عرض الوحدة ⬅️</span>
+          </div>
+        </div>
+
+        <!-- Module 4 -->
+        <div class="vertical-module-btn" onclick="CyberApp.navigateTo('modules'); CyberModules.setActiveModule('m4');">
+          <div class="vm-badge-number">04</div>
+          <div class="vm-info">
+            <div class="vm-title-row">
+              <span class="vm-icon">🛡️</span>
+              <span class="vm-title">الوحدة 4: الاستجابة للتهديدات والسلامة الرقمية (Incident Response & NIST)</span>
+            </div>
+            <div class="vm-meta">
+              <span class="vm-level">المستوى 4: إدارة أزمات</span>
+              <span class="vm-xp">⭐ +150 XP</span>
+              <span>⏱️ 35 دقيقة • فيديو + بروتوكول حوادث الفدية</span>
+            </div>
+          </div>
+          <div class="vm-status-indicator">
+            <span class="status-pending">عرض الوحدة ⬅️</span>
+          </div>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- ====================================================================
+         VIEW 2: OBJECTIVES & ROADMAP (الأهداف والمسار التعليمي)
+         ==================================================================== -->
+    <section class="view-section" id="view-objectives">
+      <div class="section-header">
+        <div class="section-title-wrap">
+          <span class="section-tag">المعايير التربوية لتكنولوجيا التعليم</span>
+          <h2 class="section-title">الأهداف والمخرجات التعليمية المتدرجة (تصنيف بلوم)</h2>
+        </div>
+        <span style="font-size:0.88rem; color:var(--cyber-teal); font-weight:700;">Bloom's Cognitive Taxonomy</span>
+      </div>
+
+      <div class="objectives-container">
+        <div class="bloom-ladder">
+          <!-- Step 1 -->
+          <div class="bloom-step">
+            <div class="bloom-level-num">01</div>
+            <div class="bloom-text">
+              <span class="bloom-tag">المستوى الأول: التذكر والمعرفة (Remembering)</span>
+              <h4>تعريف مفهوم الأمن السيبراني وتحديد أركان مثلث الحماية (CIA)</h4>
+              <p>أن يسترجع الطالب المفاهيم الأساسية للأمن الرقمي، ويعدد أنواع البيانات الشخصية الحساسة (PII) التي تتطلب حماية وتشفير عالي، موضحاً الفروق بين الأصول العامة والخاصة.</p>
+            </div>
+            <div style="font-size:2.2rem; color:var(--cyber-blue);">📖</div>
+          </div>
+
+          <!-- Step 2 -->
+          <div class="bloom-step">
+            <div class="bloom-level-num">02</div>
+            <div class="bloom-text">
+              <span class="bloom-tag">المستوى الثاني: الفهم والاستيعاب (Understanding)</span>
+              <h4>التمييز بين كلمات المرور الفولاذية والهشة وفهم المصادقة متعددة العوامل</h4>
+              <p>أن يفسر الطالب الخصائص الرياضية والإنتروبية للعبارات السرية، ويدرك آلية عمل المصادقة متعددة العوامل (MFA / 2FA) كخط دفاع ثانٍ ضد سرقة بيانات الدخول.</p>
+            </div>
+            <div style="font-size:2.2rem; color:var(--cyber-teal);">💡</div>
+          </div>
+
+          <!-- Step 3 -->
+          <div class="bloom-step">
+            <div class="bloom-level-num">03</div>
+            <div class="bloom-text">
+              <span class="bloom-tag">المستوى الثالث: التطبيق والتحليل (Analyzing)</span>
+              <h4>تحليل واكتشاف مؤشرات التصيد الإلكتروني والروابط المشبوهة جنائياً</h4>
+              <p>أن يطبق الطالب مهارات الفحص الجنائي على رسائل البريد والمحادثات لاستخراج العلامات التحذيرية الخفية (Spoofed Headers, Typosquatting URLs, Deceptive Extensions).</p>
+            </div>
+            <div style="font-size:2.2rem; color:var(--status-warning);">🔍</div>
+          </div>
+
+          <!-- Step 4 -->
+          <div class="bloom-step">
+            <div class="bloom-level-num">04</div>
+            <div class="bloom-text">
+              <span class="bloom-tag">المستوى الرابع: التقييم واتخاذ القرار (Evaluating)</span>
+              <h4>تقييم التنبيهات الأمنية بغرفة العمليات وإدارة الاستجابة لحوادث الفدية</h4>
+              <p>أن يقيم الطالب خطورة التنبيهات في مركز العمليات (CSOC)، ويختار التدبير الدفاعي الأمثل لاحتواء الحوادث السيبرانية وفق إطار NIST وتطبيق قاعدة النسخ الاحتياطي 3-2-1.</p>
+            </div>
+            <div style="font-size:2.2rem; color:var(--status-danger);">⚡</div>
+          </div>
+        </div>
+
+        <div style="text-align:center; margin-top:2rem;">
+          <button class="btn btn-primary" data-nav-view="modules">
+            الانتقال إلى دراسة الوحدات والفيديوهات 📚
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         VIEW 3: MODULES & VIDEOS (الوحدات التعليمية والفيديوهات والأنشطة)
+         ==================================================================== -->
+    <section class="view-section" id="view-modules">
+      <div class="section-header">
+        <div class="section-title-wrap">
+          <span class="section-tag">المحتوى الأكاديمي، الفيديوهات والأنشطة التطبيقية</span>
+          <h2 class="section-title">الوحدات التعليمية التفاعلية</h2>
+        </div>
+        <span style="font-size:0.88rem; color:var(--text-muted);">القوائم مرتبة تحت بعضها؛ انقر على أي وحدة لمطالعة الشرح والفيديو ونشاط المختبر</span>
+      </div>
+
+      <!-- Vertical Module Navigation Tabs (Under each other) -->
+      <div id="moduleTabsContainer">
+        <!-- Rendered dynamically by CyberModules.renderModuleNav() -->
+      </div>
+
+      <!-- Module Detail Container with Video & Activities -->
+      <div id="moduleDetailContainer">
+        <!-- Rendered dynamically by CyberModules.renderModuleDetail() -->
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         VIEW 4: CHALLENGES (مركز التحديات التفاعلية)
+         ==================================================================== -->
+    <section class="view-section" id="view-challenges">
+      <div class="challenges-header-panel">
+        <span class="section-tag">الميدان السيبراني التطبيقي</span>
+        <h2>مركز التحديات والمحاكاة التفاعلية</h2>
+        <p>اختبر معلوماتك ومهاراتك في مواقف عملية تحاكي سيناريوهات واقعية. كل تحدٍ يحتوي على عداد زمني، تصحيح فوري، تغذية راجعة تعليمية تفصيلية، ونقاط خبرة ترفع من رتبتك الأكاديمية.</p>
+        <div style="margin-top:1.25rem;">
+          <button class="btn btn-primary" onclick="CyberChallenges.startFinalExam()">
+            🎓 بدء الاختبار النهائي الشامل (Final Comprehensive Exam)
+          </button>
+        </div>
+      </div>
+
+      <div class="challenges-cards-grid" id="challengesGridContainer">
+        <!-- Dynamically rendered challenge cards -->
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         VIEW 5: STUDENT DASHBOARD (لوحة تحكم الطالب)
+         ==================================================================== -->
+    <section class="view-section" id="view-dashboard">
+      
+      <!-- Student Profile Header Card -->
+      <div class="student-profile-header">
+        <div class="student-info-main">
+          <div class="student-large-avatar" id="dashAvatar">👨‍💻</div>
+          <div>
+            <div class="student-name-input-wrap">
+              <input type="text" id="studentNameInput" class="student-name-input" title="انقر لتعديل اسمك" value="طالب الأمن السيبراني">
+              <span style="font-size:0.85rem; color:var(--text-muted);">✏️ (انقر لتعديل اسمك في الشهادة)</span>
+            </div>
+            <div class="student-rank-badge" id="dashRankBadge">
+              🌱 متدرب سيبراني مبتدئ
+            </div>
+          </div>
+        </div>
+
+        <div style="display:flex; gap:1rem; align-items:center; flex-wrap:wrap;">
+          <button class="btn btn-primary" id="openCertBtn">
+            🎓 استعراض وطباعة شهادة التميز
+          </button>
+          <button class="btn btn-outline" data-nav-view="modules">
+            استكمال التعلم ⬅️
+          </button>
+        </div>
+      </div>
+
+      <!-- Quick Metrics Grid -->
+      <div class="dashboard-stats-grid">
+        <div class="dash-stat-card">
+          <div class="dash-stat-icon" style="color:#2563eb;">⭐</div>
+          <div class="dash-stat-info">
+            <span class="dash-stat-value" id="dashXPValue">0 XP</span>
+            <span class="dash-stat-label">مجموع نقاط الخبرة</span>
+          </div>
+        </div>
+
+        <div class="dash-stat-card">
+          <div class="dash-stat-icon" style="color:#0d9488;">📚</div>
+          <div class="dash-stat-info">
+            <span class="dash-stat-value" id="dashStatMods">0 / 4</span>
+            <span class="dash-stat-label">الوحدات المكتملة</span>
+          </div>
+        </div>
+
+        <div class="dash-stat-card">
+          <div class="dash-stat-icon" style="color:#d97706;">⚡</div>
+          <div class="dash-stat-info">
+            <span class="dash-stat-value" id="dashStatChalls">0 / 5</span>
+            <span class="dash-stat-label">التحديات المنجزة</span>
+          </div>
+        </div>
+
+        <div class="dash-stat-card">
+          <div class="dash-stat-icon" style="color:#dc2626;">🎖️</div>
+          <div class="dash-stat-info">
+            <span class="dash-stat-value" id="dashStatBadges">0 / 6</span>
+            <span class="dash-stat-label">الأوسمة المكتسبة</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Badges Showcase -->
+      <div class="badges-container">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:1.25rem;">
+          <h3 style="font-size:1.3rem; font-weight:800; display:flex; align-items:center; gap:0.5rem; color:#0f172a;">
+            <span>🎖️</span> أوسمة وشارات الإنجاز والتميز الرقمي (Badges)
+          </h3>
+          <span style="font-size:0.85rem; color:var(--cyber-teal); font-weight:700;">تُمنح تلقائياً عند إنجاز الأنشطة والتحديات</span>
+        </div>
+        <div class="badges-grid" id="dashBadgesContainer">
+          <!-- Dynamically populated badges -->
+        </div>
+      </div>
+
+      <!-- Skills Analysis & Assessment History -->
+      <div class="analytics-two-col">
+        <!-- Skills Breakdown -->
+        <div class="analytics-card">
+          <h3 style="font-size:1.25rem; font-weight:800; margin-bottom:1.25rem; display:flex; align-items:center; gap:0.5rem; color:#0f172a;">
+            <span>📊</span> تحليل الكفاءة والمهارات المكتسبة
+          </h3>
+          <div id="dashSkillBarsContainer">
+            <!-- Dynamically populated skill bars -->
+          </div>
+        </div>
+
+        <!-- History Record Table -->
+        <div class="analytics-card">
+          <h3 style="font-size:1.25rem; font-weight:800; margin-bottom:1.25rem; display:flex; align-items:center; gap:0.5rem; color:#0f172a;">
+            <span>📜</span> سجل الاختبارات والتقييمات الأخيرة
+          </h3>
+          <div style="overflow-x:auto;">
+            <table class="cyber-table">
+              <thead>
+                <tr>
+                  <th>التقييم / التحدي</th>
+                  <th>النوع</th>
+                  <th>النتيجة</th>
+                  <th>التاريخ</th>
+                </tr>
+              </thead>
+              <tbody id="dashHistoryTbody">
+                <!-- Dynamically populated history -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- ====================================================================
+         VIEW 6: TEACHER DASHBOARD (لوحة تحكم المعلم والمشرف)
+         ==================================================================== -->
+    <section class="view-section" id="view-teacher">
+      <div class="section-header">
+        <div class="section-title-wrap">
+          <span class="section-tag">الإشراف التربوي والتحليلات</span>
+          <h2 class="section-title">لوحة تحكم المعلم والمشرف الأكاديمي</h2>
+        </div>
+        <button class="btn btn-primary btn-sm" id="teacherExportBtn">
+          📥 تصدير تقرير الشعبة (JSON)
+        </button>
+      </div>
+
+      <!-- Teacher Overview Metrics -->
+      <div class="teacher-overview-grid">
+        <div class="dash-stat-card">
+          <div class="dash-stat-icon" style="color:#2563eb;">👥</div>
+          <div class="dash-stat-info">
+            <span class="dash-stat-value" id="tchTotalStudents">7</span>
+            <span class="dash-stat-label">إجمالي الطلاب المسجلين</span>
+          </div>
+        </div>
+
+        <div class="dash-stat-card">
+          <div class="dash-stat-icon" style="color:#0d9488;">📈</div>
+          <div class="dash-stat-info">
+            <span class="dash-stat-value" id="tchAvgScore">84%</span>
+            <span class="dash-stat-label">متوسط درجات الاختبارات</span>
+          </div>
+        </div>
+
+        <div class="dash-stat-card">
+          <div class="dash-stat-icon" style="color:#d97706;">🏁</div>
+          <div class="dash-stat-info">
+            <span class="dash-stat-value" id="tchCompletionRate">71%</span>
+            <span class="dash-stat-label">نسبة الإتمام الكلية</span>
+          </div>
+        </div>
+
+        <div class="dash-stat-card">
+          <div class="dash-stat-icon" style="color:#dc2626;">⚠️</div>
+          <div class="dash-stat-info">
+            <span class="dash-stat-value" id="tchHardestTopic" style="font-size:1.15rem;">الوحدة 3</span>
+            <span class="dash-stat-label">الوحدة الأكثر تحدياً</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Student Cohort Management Table -->
+      <div class="teacher-students-table-card">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:1.25rem; flex-wrap:wrap; gap:1rem;">
+          <h3 style="font-size:1.25rem; font-weight:800; display:flex; align-items:center; gap:0.5rem; color:#0f172a;">
+            <span>📋</span> متابعة أداء الطلاب والشعبة
+          </h3>
+          <div style="display:flex; align-items:center; gap:0.5rem;">
+            <label for="teacherStudentFilter" style="font-size:0.85rem; color:var(--text-muted);">تصفية الحالة:</label>
+            <select id="teacherStudentFilter" class="form-control" style="padding:0.4rem 0.8rem; font-size:0.85rem; width:auto;">
+              <option value="all">جميع الطلاب</option>
+              <option value="مكتمل">الطلاب المكتملين</option>
+              <option value="نشط">الطلاب النشطين</option>
+              <option value="بحاجة لمتابعة">بحاجة لمتابعة</option>
+            </select>
+          </div>
+        </div>
+
+        <div style="overflow-x:auto;">
+          <table class="cyber-table">
+            <thead>
+              <tr>
+                <th>اسم الطالب</th>
+                <th>نسبة الإنجاز</th>
+                <th>نقاط XP</th>
+                <th>معدل الاختبارات</th>
+                <th>الحالة</th>
+                <th>آخر نشاط</th>
+                <th>الرتبة</th>
+              </tr>
+            </thead>
+            <tbody id="teacherStudentsTbody">
+              <!-- Dynamically populated cohort -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Hardest Units & Educational Diagnostic Matrix -->
+      <div class="teacher-form-card">
+        <h3 style="font-size:1.25rem; font-weight:800; margin-bottom:1.25rem; display:flex; align-items:center; gap:0.5rem; color:#0f172a;">
+          <span>🔍</span> تحليل صعوبة الوحدات والموضوعات
+        </h3>
+        <div id="teacherDifficultyContainer">
+          <!-- Dynamically populated difficulty progress bars -->
+        </div>
+      </div>
+
+      <!-- Interactive Question Authoring Tool -->
+      <div class="teacher-form-card">
+        <h3 style="font-size:1.25rem; font-weight:800; margin-bottom:0.5rem; display:flex; align-items:center; gap:0.5rem; color:#0f172a;">
+          <span>➕</span> إضافة نشاط أو سؤال تعليمي جديد من قِبل المعلم
+        </h3>
+        <p style="color:var(--text-secondary); font-size:0.88rem; margin-bottom:1.5rem;">
+          يتيح هذا النموذج للمعلم إدراج أسئلة اختيار من متعدد مخصصة مباشرة في أي وحدة تعليمية أو في الاختبار النهائي، ويتم حفظها فورياً في النظام وتظهر للطلاب.
+        </p>
+
+        <form id="teacherNewQuestionForm">
+          <div class="form-grid-2">
+            <div class="form-group">
+              <label for="tqUnitSelect">الوحدة أو التقييم المستهدف:</label>
+              <select id="tqUnitSelect" class="form-control" required>
+                <option value="m1">الوحدة 1: حماية البيانات والخصوصية</option>
+                <option value="m2">الوحدة 2: كشف الاختراقات والرصد السيبراني</option>
+                <option value="m3">الوحدة 3: اكتشاف التصيد الإلكتروني</option>
+                <option value="m4">الوحدة 4: الاستجابة للتهديدات والسلامة</option>
+                <option value="final">الاختبار النهائي الشامل</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="tqCorrectIdx">الخيار الصحيح:</label>
+              <select id="tqCorrectIdx" class="form-control" required>
+                <option value="0">الخيار الأول (أ)</option>
+                <option value="1">الخيار الثاني (ب)</option>
+                <option value="2">الخيار الثالث (ج)</option>
+                <option value="3">الخيار الرابع (د)</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-group" style="margin-bottom:1.25rem;">
+            <label for="tqQuestionText">نص السؤال أو الموقف التعليمي:</label>
+            <input type="text" id="tqQuestionText" class="form-control" placeholder="اكتب سؤالاً واضحاً يستهدف مهارة أمنية محددة..." required>
+          </div>
+
+          <div class="form-grid-2">
+            <div class="form-group">
+              <label for="tqOpt0">الخيار الأول (أ):</label>
+              <input type="text" id="tqOpt0" class="form-control" placeholder="نص الخيار الأول" required>
+            </div>
+            <div class="form-group">
+              <label for="tqOpt1">الخيار الثاني (ب):</label>
+              <input type="text" id="tqOpt1" class="form-control" placeholder="نص الخيار الثاني" required>
+            </div>
+          </div>
+
+          <div class="form-grid-2">
+            <div class="form-group">
+              <label for="tqOpt2">الخيار الثالث (ج):</label>
+              <input type="text" id="tqOpt2" class="form-control" placeholder="نص الخيار الثالث" required>
+            </div>
+            <div class="form-group">
+              <label for="tqOpt3">الخيار الرابع (د):</label>
+              <input type="text" id="tqOpt3" class="form-control" placeholder="نص الخيار الرابع" required>
+            </div>
+          </div>
+
+          <div class="form-group" style="margin-bottom:1.5rem;">
+            <label for="tqExplanation">التغذية الراجعة والشرح الأكاديمي (يظهر للطالب بعد الإجابة):</label>
+            <textarea id="tqExplanation" class="form-control" rows="2" placeholder="اشرح للطالب سبب صحة الإجابة وكيف يعزز ذلك أمانه الرقمي..."></textarea>
+          </div>
+
+          <button type="submit" class="btn btn-primary">
+            🚀 نشر السؤال في البيئة التعليمية
+          </button>
+        </form>
+
+        <div style="margin-top:2rem;">
+          <h4 style="font-size:1rem; margin-bottom:0.75rem; color:var(--cyber-blue); font-weight:800;">الأسئلة التي تمت إضافتها مؤخراً:</h4>
+          <div id="teacherCustomQuestionsList">
+            <!-- Dynamically populated custom questions -->
+          </div>
+        </div>
+      </div>
+
+    </section>
+
+  </main>
+
+  <!-- ====================================================================
+       INTERACTIVE RUNNER MODAL (FOR CHALLENGES & QUIZZES)
+       ==================================================================== -->
+  <div class="challenge-runner-modal" id="challengeModal" role="dialog" aria-modal="true">
+    <div class="runner-box">
+      <div class="runner-header">
+        <div style="display:flex; align-items:center; gap:0.75rem;">
+          <span style="font-size:1.4rem;">🛡️</span>
+          <h3 class="runner-header-title" id="runnerTitle">التحدي السيبراني</h3>
+        </div>
+        <div style="display:flex; align-items:center; gap:1rem;">
+          <div style="font-family:var(--font-mono); font-size:1.15rem; font-weight:800; color:var(--cyber-blue);" id="runnerTimerText">
+            02:00
+          </div>
+          <button class="runner-close-btn" id="closeChallengeModal" title="إغلاق التحدي">✕</button>
+        </div>
+      </div>
+
+      <div class="runner-progress-bar-wrap">
+        <div class="runner-progress-bar-inner" id="runnerProgressBar" style="width:0%;"></div>
+      </div>
+
+      <div class="runner-body">
+        <div class="q-step-indicator" id="runnerStepIndicator">السؤال 1 من 4</div>
+        <h3 class="runner-question-title" id="runnerQuestionText">...</h3>
+
+        <div class="runner-options-list" id="runnerOptionsContainer">
+          <!-- Dynamically populated option buttons -->
+        </div>
+
+        <div class="runner-explanation-card" id="runnerExplanation">
+          <!-- Explanation appears after choice -->
+        </div>
+      </div>
+
+      <div class="runner-footer">
+        <span style="font-size:0.8rem; color:var(--text-muted);">انقر على الخيار الأنسب لتثبيت الإجابة ومعاينة التفسير العلمي</span>
+        <button class="btn btn-primary btn-sm" id="runnerNextBtn" style="display:none;">
+          السؤال التالي ⬅️
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ====================================================================
+       CERTIFICATE OF EXCELLENCE MODAL (OFFICIAL PRESTIGE EDITION)
+       ==================================================================== -->
+  <div class="certificate-modal" id="certModal" role="dialog" aria-modal="true">
+    <div class="cert-outer-frame">
+      <div class="cert-inner-content">
+        <div class="cert-logo-header">CYBERSAFE ACADEMY OF CYBER DEFENSE</div>
+        <div class="cert-sub-header">مشروع بيئة تعليمية إلكترونية تفاعلية في تكنولوجيا التعليم</div>
+
+        <h2 class="cert-title">شهادة تميز في الأمن السيبراني</h2>
+        <div class="cert-presented-to">تُمنح هذه الشهادة رسمياً وفخرياً إلى:</div>
+        
+        <div class="cert-student-name" id="certModalStudentName">
+          طالب الأمن السيبراني
+        </div>
+
+        <p class="cert-description">
+          تقديراً لاجتيازه بنجاح وتفوق متطلبات البرنامج التعليمي التفاعلي لمنصة <strong>CyberSafe</strong>، وإتقانه مهارات حماية البيانات والخصوصية الرقمية، ورصد التسلل السيبراني، وفحص رسائل التصيد الاحتيالي، وإدارة الاستجابة للتهديدات وفق قاعدة 3-2-1 ومعايير NIST الدولية.
+        </p>
+
+        <!-- Project Team & Supervised By -->
+        <div style="background:#f8fafc; border:1px solid #e2e8f0; border-radius:8px; padding:0.75rem 1.25rem; margin-bottom:1.5rem; font-size:0.82rem; color:#334155;">
+          <strong>إعداد الطالبات:</strong> الاء مؤمن أبوالفتوح • فاتن رضا محمد • إيفلين فرح • فاطمه خالد • فاطمه سيد • رضوي عاشور
+        </div>
+
+        <div style="display:flex; justify-content:center; gap:2.5rem; margin-bottom:1.5rem; font-family:var(--font-cyber); font-size:0.85rem; color:#475569;">
+          <div>التاريخ: <strong id="certModalDate">2026/11/22</strong></div>
+          <div>رقم التحقق المشفر: <strong id="certModalSerial" style="color:#0284c7;">CS-CERT-94821-2026</strong></div>
+          <div>الاعتماد الأكاديمي: <strong style="color:#059669;">معتمد رسمياً ✓</strong></div>
+        </div>
+
+        <div class="cert-signatures">
+          <div class="cert-sign-col">
+            <div class="cert-sign-name">د/ شيماء سمير</div>
+            <div class="cert-sign-role">أستاذ تكنولوجيا التعليم المشارك (المشرف الأكاديمي)</div>
+          </div>
+          <div class="cert-sign-col">
+            <div class="cert-sign-name">د/ بسام إمام</div>
+            <div class="cert-sign-role">أستاذ تكنولوجيا التعليم المساعد (المشرف الأكاديمي)</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="cert-actions-bar">
+        <button class="btn btn-outline btn-sm" id="closeCertModal">
+          إغلاق النافذة
+        </button>
+        <div style="display:flex; gap:0.75rem;">
+          <button class="btn btn-primary btn-sm" id="printCertBtn">
+            🖨️ طباعة الشهادة / حفظ كملف PDF
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ====================================================================
+       AUTHENTICATION MODAL: LOGIN / REGISTER (بوابة الدخول)
+       ==================================================================== -->
+  <div class="auth-modal" id="authModal" role="dialog" aria-modal="true">
+    <div class="auth-box">
+      <div class="auth-header">
+        <div style="display:flex; align-items:center; gap:0.65rem;">
+          <div class="brand-icon" style="width:36px; height:36px;">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+              <path d="M9 12l2 2 4-4"/>
+            </svg>
+          </div>
+          <div>
+            <h3 style="font-size:1.15rem; font-weight:800; color:#0f172a; margin:0;">بوابة الدخول لمنصة CyberSafe</h3>
+            <span style="font-size:0.72rem; color:var(--cyber-teal); font-family:var(--font-cyber); font-weight:700;">CYBERSAFE AUTHENTICATION GATEWAY</span>
+          </div>
+        </div>
+        <button class="runner-close-btn" id="closeAuthModal" title="إغلاق النافذة">✕</button>
+      </div>
+
+      <!-- Auth Tabs Nav -->
+      <div class="auth-tabs-nav">
+        <button class="auth-tab-btn active" id="tabLoginBtn" type="button">تسجيل الدخول</button>
+        <button class="auth-tab-btn" id="tabRegisterBtn" type="button">إنشاء حساب جديد</button>
+      </div>
+
+      <div class="auth-body">
+        <!-- Quick Demo Switcher -->
+        <div class="demo-login-box">
+          <span style="font-size:0.8rem; font-weight:800; color:var(--cyber-blue); display:block; margin-bottom:0.45rem;">
+            ⚡ وصول سريع تجريبي للمناقشة والتقييم:
+          </span>
+          <div style="display:flex; gap:0.45rem; flex-wrap:wrap;">
+            <button type="button" class="btn-demo-pill" id="demoStudentBtn" title="تسجيل الدخول بحساب طالب متقدم">
+              👩‍💻 نورة القحطاني (طالب مكتمل)
+            </button>
+            <button type="button" class="btn-demo-pill" id="demoDefaultStudentBtn" title="تسجيل الدخول كطالب افتراضي">
+              👨‍💻 طالب الأمن (متدرب)
+            </button>
+            <button type="button" class="btn-demo-pill" id="demoTeacherBtn" title="تسجيل الدخول بحساب المعلم">
+              👨‍🏫 د. المشرف الأكاديمي
+            </button>
+          </div>
+        </div>
+
+        <!-- Login Form -->
+        <form id="authLoginForm">
+          <div class="form-group">
+            <label for="loginEmail">البريد الإلكتروني أو الرقم الأكاديمي:</label>
+            <input type="email" id="loginEmail" class="form-control" placeholder="student@cybersafe.edu" required>
+          </div>
+          <div class="form-group">
+            <label for="loginPassword">كلمة المرور:</label>
+            <input type="password" id="loginPassword" class="form-control" placeholder="••••••••" required>
+          </div>
+          <button type="submit" class="btn btn-primary" style="width:100%; margin-top:0.5rem;">
+            🔑 تسجيل الدخول إلى المنصة
+          </button>
+        </form>
+
+        <!-- Register Form -->
+        <form id="authRegisterForm" style="display:none;">
+          <div class="form-group">
+            <label for="regName">الاسم الكامل للطالب / المستخدم:</label>
+            <input type="text" id="regName" class="form-control" placeholder="مثال: أحمد مصطفى" required>
+          </div>
+          <div class="form-group">
+            <label for="regEmail">البريد الإلكتروني:</label>
+            <input type="email" id="regEmail" class="form-control" placeholder="student@example.com" required>
+          </div>
+          <div class="form-group">
+            <label for="regPassword">كلمة المرور:</label>
+            <input type="password" id="regPassword" class="form-control" placeholder="أنشئ كلمة مرور قوية" required>
+          </div>
+          <button type="submit" class="btn btn-secondary" style="width:100%; margin-top:0.5rem;">
+            ✨ إنشاء الحساب والبدء فوراً
+          </button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Container -->
+  <div class="toast-container" id="toastContainer"></div>
+
+  <!-- Main Footer -->
+  <footer class="main-footer">
+    <div class="footer-container">
+      <div class="footer-brand">
+        <h4>CyberSafe – عالم الأمن السيبراني</h4>
+        <p>
+          بيئة تعليمية إلكترونية متكاملة صُممت وفق أحدث النظريات التربوية وتصميم التعليم القائم على حل المشكلات والتلعيب، لتنمية مهارات الأمان الرقمي وحماية البيانات لدى الطلاب.
+        </p>
+        <div style="margin-top:1rem; font-size:0.88rem; color:#475569;">
+          <strong>إشراف:</strong> د/ شيماء سمير • د/ بسام إمام
+        </div>
+      </div>
+
+      <div class="footer-links">
+        <h5>روابط سريعة</h5>
+        <ul>
+          <li><a href="#home" data-nav-view="home">الرئيسية</a></li>
+          <li><a href="#objectives" data-nav-view="objectives">الأهداف والمخرجات</a></li>
+          <li><a href="#modules" data-nav-view="modules">الوحدات والفيديوهات</a></li>
+          <li><a href="#challenges" data-nav-view="challenges">التحديات التفاعلية</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-links">
+        <h5>فريق العمل والاعتماد</h5>
+        <div style="font-size:0.85rem; color:#64748b; line-height:1.8;">
+          <div>1/ الاء مؤمن أبوالفتوح</div>
+          <div>2/ فاتن رضا محمد</div>
+          <div>3/ إيفلين فرح</div>
+          <div>4/ فاطمه خالد</div>
+          <div>5/ فاطمه سيد</div>
+          <div>6/ رضوي عاشور</div>
+          <div style="margin-top:0.75rem;">
+            <a href="javascript:void(0)" id="resetProgressBtn" style="color:var(--status-danger);">إعادة ضبط التقدم (لأغراض التقييم)</a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <div>جميع الحقوق محفوظة &copy; CyberSafe E-Learning System - مشروع بيئة تعليمية إلكترونية في تكنولوجيا التعليم.</div>
+      <div style="font-family:var(--font-mono); color:var(--cyber-blue); font-weight:700;">HTML5 • CSS3 • Light Theme • Web Audio • LocalStorage</div>
+    </div>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="js/data.js"></script>
+  <script src="js/audio.js"></script>
+  <script src="js/state.js"></script>
+  <script src="js/modules.js"></script>
+  <script src="js/challenges.js"></script>
+  <script src="js/dashboard.js"></script>
+  <script src="js/teacher.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
